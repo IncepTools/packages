@@ -14,8 +14,8 @@
         "publish": "turbo run build lint && turbo publish"
     },
     "devDependencies": {
-        "prettier": "^3.0.0",
-        "turbo": "^2.4.0",
+        "prettier": "^3.10.3",
+        "turbo": "^2.11.14",
         "typescript": "^5.0.0",
         "env-cmd": "^10"
     },

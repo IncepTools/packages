@@ -13,7 +13,7 @@
         "clean": "rm -rf dist && rm -rf .turbo"
     },
     "devDependencies": {
-        "eslint-plugin-only-warn": "^1.1.0",
+        "eslint-plugin-only-warn": "^1.2.1",
         "eslint": "^9",
         "prettier": "^3",
         "typescript": "^5",

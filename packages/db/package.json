@@ -48,7 +48,7 @@
         "mongoose": "^7.0.0 || ^8.0.0",
         "sequelize": "^6.0.0",
         "ioredis": "^5.0.0",
-        "@elastic/elasticsearch": "^8.0.0"
+        "@elastic/elasticsearch": "^9.6.1"
     },
     "peerDependenciesMeta": {
         "mongoose": {
@@ -68,7 +68,7 @@
         "sequelize": "^6.0.0",
         "ioredis": "^5.0.0",
         "mongoose": "^7.0.0",
-        "@elastic/elasticsearch": "^8.0.0",
+        "@elastic/elasticsearch": "^9.6.1",
         "@inceptools/eslint-config": "*",
         "@inceptools/tsconfig": "*",
         "typedoc": "^0.27.5",

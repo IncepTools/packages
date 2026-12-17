@@ -22,7 +22,7 @@
         "eslint-plugin-react": "^7",
         "globals": "^15",
         "eslint-plugin-unused-imports": "^4",
-        "eslint-plugin-sonarjs": "^3",
+        "eslint-plugin-sonarjs": "^4",
         "eslint-plugin-prettier": "^5",
         "@typescript-eslint/eslint-plugin": "^8",
         "@typescript-eslint/parser": "^8"

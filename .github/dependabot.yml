@@ -1,0 +1,22 @@
+# This repository had no Dependabot configuration while carrying a large
+# backlog of advisories. Grouping keeps the PR volume reviewable: one PR for
+# routine bumps, and individual PRs for anything with a security advisory.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    groups:
+      dev-dependencies:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+      production-minor-patch:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

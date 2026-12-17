@@ -1,138 +1,114 @@
-# IncepTools Monorepo
+<div align="center">
 
-<p align="center">
-    <a href="https://github.com/IncepTools/packages" target="blank">
-        <strong>IncepTools Monorepo</strong>
-    </a>
-</p>
+<img src="https://raw.githubusercontent.com/IncepTools/brand/main/logo/mark-1024.png#gh-light-mode-only" alt="" width="76">
+<img src="https://raw.githubusercontent.com/IncepTools/brand/main/logo/mark-dark-1024.png#gh-dark-mode-only" alt="" width="76">
 
-<p align="center">
-    A collection of modular packages for scalable application development.
-</p>
+# IncepTools packages
 
-<p align="center">
-  <a href="https://github.com/IncepTools/packages"><img src="https://img.shields.io/github/license/IncepTools/packages" alt="License" /></a>
-</p>
+**A TypeScript monorepo of backend building blocks.**
 
----
+Shared configuration, reusable packages and runnable examples, managed with
+Turborepo and Yarn workspaces.
 
-## Overview
+[![license](https://img.shields.io/github/license/IncepTools/packages?color=0F141A)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@inceptools/db.svg?label=%40inceptools%2Fdb)](https://www.npmjs.com/package/@inceptools/db)
+[![downloads](https://img.shields.io/npm/dm/@inceptools/db.svg?color=0F141A)](https://www.npmjs.com/package/@inceptools/db)
 
-The **IncepTools Monorepo** is a modular package system designed to streamline backend and database integrations for scalable applications. This repository is structured to support multiple packages, starting with `@inceptools/db`, with many more coming soon. Future packages will cover authentication, API integrations, and more, making it a comprehensive solution for modern application development.
+[Packages](#packages) · [Getting started](#getting-started) · [Layout](#repository-layout) · [Contributing](#contributing)
 
-## Folder Structure
-
-```plaintext
-examples/
-├── express            # Example implementations for Express.js
-configs/
-├── eslint-config      # Shared ESLint configuration
-├── tsconfig           # Shared TypeScript configuration
-packages/
-├── db                 # Database logic and utilities (@inceptools/db)
-├── auth               # Authentication module (coming soon)
-.gitignore
-.npmrc
-package.json
-README.md
-turbo.json
-```
-
-### Key Folders:
-
-- `examples/`: Will contain example applications showcasing package usage.
-- `configs/`: Holds shared configuration files for ESLint and TypeScript.
-- `packages/`: Contains modular packages, starting with `@inceptools/db`, and upcoming modules like `auth`.
-- `.gitignore`: Standard Git ignore settings.
-- `.npmrc`: npm configuration.
-- `turbo.json`: Configuration for Turborepo to optimize the monorepo workflow.
+</div>
 
 ---
 
-## Tech Stack
+## Packages
 
-- **TypeScript**: Ensures type safety and robust development.
-- **Turborepo**: Manages and optimizes monorepo workflows.
-- **ESLint/Prettier**: Provides code linting and formatting.
+### [`@inceptools/db`](packages/db)
 
----
+One adapter across MongoDB, SQL (via Sequelize) and Redis, so an application
+talks to storage through a single interface instead of three.
 
-## Available Packages
-
-### `@inceptools/db`
-
-<p align="center">
-  <a href="https://github.com/IncepTools/packages" target="blank">
-    @inceptools/db
-  </a>
-</p>
-
-<p align="center">
-  A modular database adapter for MongoDB, SQL (Sequelize), and Redis.
-</p>
-
-<p align="center">
-  <a href="https://www.npmjs.com/package/@inceptools/db"><img src="https://img.shields.io/npm/v/@inceptools/db.svg" alt="NPM Version" /></a>
-  <a href="https://www.npmjs.com/package/@inceptools/db"><img src="https://img.shields.io/npm/l/@inceptools/db.svg" alt="Package License" /></a>
-  <a href="https://www.npmjs.com/package/@inceptools/db"><img src="https://img.shields.io/npm/dm/@inceptools/db.svg" alt="NPM Downloads" /></a>
-</p>
-
-#### Features
-
-- **Unified Interface**: Work with MongoDB, SQL databases, and Redis using a consistent API.
-- **Multiple Connections**: Connect to multiple databases of different types simultaneously.
-- **Type Safety**: Full TypeScript support with proper type inference.
-- **Migration Support**: Built-in migration tools for MongoDB and SQL databases.
-- **Logging**: Configurable logging for all database operations.
-
-#### Installation
+- **Unified interface** — the same calls regardless of the engine behind them.
+- **Multiple connections** — several databases, of different kinds, at once.
+- **Typed** — full TypeScript types with inference, not `any` at the boundary.
+- **Migrations** — built in for MongoDB and SQL.
+- **Logging** — configurable across every operation.
 
 ```sh
 npm install @inceptools/db
-```
-
-or
-
-```sh
+# or
 yarn add @inceptools/db
 ```
 
----
+## Getting started
 
-## Upcoming Packages
+Requires **Node.js 18+** and **Yarn 1.22** (the repository pins
+`yarn@1.22.22` via `packageManager`).
 
-- `@inceptools/auth` – Authentication and session management (coming soon)
-- More utilities and integrations in development!
+```sh
+git clone https://github.com/IncepTools/packages.git
+cd packages
+yarn install
+yarn build
+```
 
----
+| Script | What it does |
+|---|---|
+| `yarn build` | Build every workspace through Turborepo. |
+| `yarn dev` | Watch mode across workspaces. |
+| `yarn lint` | ESLint over the monorepo. |
+| `yarn format` | Prettier write. |
+| `yarn publish` | Publish changed packages. |
 
-## Getting Started
+Turborepo caches by task and input hash, so a second `yarn build` with nothing
+changed is close to instant.
 
-### Prerequisites
+## Repository layout
 
-Ensure you have the following installed:
+```
+packages/
+└── db              @inceptools/db — the database adapter
+configs/
+├── eslint          shared ESLint configuration
+└── tsconfig        shared TypeScript configuration
+examples/
+└── express         a runnable Express integration
+```
 
-- **Node.js** (>= 16.x)
-- **npm** or **yarn**
-- **Turborepo** (for monorepo management)
-- **MongoDB** (if using MongoDB integration)
-- **PostgreSQL** (if using Sequelize with a relational database)
-- **Redis** (if using Redis integration)
+Workspaces are declared as `packages/*`, `configs/*` and `examples/*`, so a new
+directory in any of the three is picked up without further configuration.
 
----
+## Contributing
 
-## Contributors
+Issues and pull requests are welcome. For anything substantial, open an issue
+first so we can agree the shape before you write it.
 
-We welcome contributions from the community! If you're interested in contributing, feel free to submit a pull request or open an issue.
+Working on a package:
 
-### Maintainers
-- [IshanSingla](https://github.com/IshanSingla) - Creator & Lead Developer
+```sh
+yarn install
+yarn build          # or: yarn dev, to watch
+yarn lint
+```
 
-### Contributors
-- [List of contributors](https://github.com/IncepTools/packages/graphs/contributors)
+Please keep changes focused, add types rather than widening them, and update
+the package's own README alongside the code.
 
----
+The organization-wide [code of conduct](https://github.com/IncepTools/.github/blob/main/CODE_OF_CONDUCT.md),
+[contributing guide](https://github.com/IncepTools/.github/blob/main/CONTRIBUTING.md)
+and [security policy](https://github.com/IncepTools/.github/blob/main/SECURITY.md) apply here.
+
+## Security
+
+Please do not open a public issue for a vulnerability — use GitHub's private
+vulnerability reporting on this repository. See the
+[security policy](https://github.com/IncepTools/.github/blob/main/SECURITY.md).
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT — see [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+<sub>An <a href="https://github.com/IncepTools">IncepTools</a> project · sponsored by <a href="https://www.datadack.com">DataDack</a></sub>
+</div>

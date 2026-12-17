@@ -20,7 +20,7 @@
         "typescript-eslint": "^8",
         "@next/eslint-plugin-next": "^15",
         "eslint-plugin-react": "^7",
-        "globals": "^15",
+        "globals": "^17",
         "eslint-plugin-unused-imports": "^4",
         "eslint-plugin-sonarjs": "^3",
         "eslint-plugin-prettier": "^5",

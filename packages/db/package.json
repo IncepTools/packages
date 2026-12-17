@@ -71,10 +71,10 @@
         "@elastic/elasticsearch": "^8.0.0",
         "@inceptools/eslint-config": "*",
         "@inceptools/tsconfig": "*",
-        "typedoc": "^0.27.5",
+        "typedoc": "^0.28.20",
         "@types/node": "^20.0.0",
         "eslint": "^9.0.0",
-        "prettier": "^3.0.0",
+        "prettier": "^3.10.3",
         "tsup": "^8.0.0",
         "typescript": "^5.0.0",
         "eslint-config-prettier": "^9.1.0"

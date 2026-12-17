@@ -67,7 +67,7 @@
     "devDependencies": {
         "sequelize": "^6.0.0",
         "ioredis": "^5.0.0",
-        "mongoose": "^7.0.0",
+        "mongoose": "^7.8.14",
         "@elastic/elasticsearch": "^8.0.0",
         "@inceptools/eslint-config": "*",
         "@inceptools/tsconfig": "*",

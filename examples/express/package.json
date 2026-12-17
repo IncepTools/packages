@@ -14,7 +14,7 @@
   "description": "",
   "devDependencies": {
     "@types/express": "^4.0.0",
-    "typescript": "^5.0.0",
+    "typescript": "^5.8.3",
     "ts-node-dev": "^2.0.0",
     "rimraf": "^5.0.0"
   },

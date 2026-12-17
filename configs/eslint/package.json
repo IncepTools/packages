@@ -18,7 +18,7 @@
         "prettier": "^3",
         "typescript": "^5",
         "typescript-eslint": "^8",
-        "@next/eslint-plugin-next": "^15",
+        "@next/eslint-plugin-next": "^16",
         "eslint-plugin-react": "^7",
         "globals": "^15",
         "eslint-plugin-unused-imports": "^4",
